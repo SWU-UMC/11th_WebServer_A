@@ -16,14 +16,38 @@ import { MemberUpdateRequestDto } from '../dto/member-update-request.dto';
 import { AuthGuard } from '../guard/auth.guard';
 import type { AuthenticatedRequest } from '../guard/auth.guard';
 import { MemberService } from '../service/member.service';
-import { ApiOperation, ApiTags } from '@nestjs/swagger';
-
+import {
+  ApiBearerAuth,
+  ApiOperation,
+  ApiResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 @ApiTags('회원')
 @Controller('members')
 export class MemberController {
   constructor(
     private readonly memberService: MemberService,
   ) {}
+
+
+  @ApiOperation({
+  summary: '내 정보 조회',
+  description:
+    'Bearer 토큰으로 로그인한 회원의 정보를 조회합니다.',
+  })
+  @ApiBearerAuth('bearerAuth')
+  @ApiResponse({
+    status: 200,
+    description: '내 정보 조회 성공',
+  })
+  @ApiResponse({
+    status: 401,
+    description: '토큰이 없거나 유효하지 않음 (AUTH401_2)',
+  })
+  @ApiResponse({
+    status: 404,
+    description: '회원을 찾을 수 없음 (MEMBER404_1)',
+  })
 
   @Get('me')
   @UseGuards(AuthGuard)
@@ -41,6 +65,29 @@ export class MemberController {
       result,
     };
   }
+
+  @ApiOperation({
+  summary: '내 정보 수정',
+  description:
+    'Bearer 토큰으로 로그인한 회원의 닉네임을 수정합니다.',
+  })
+  @ApiBearerAuth('bearerAuth')
+  @ApiResponse({
+    status: 200,
+    description: '내 정보 수정 성공',
+  })
+  @ApiResponse({
+    status: 401,
+    description: '토큰이 없거나 유효하지 않음 (AUTH401_2)',
+  })
+  @ApiResponse({
+    status: 404,
+    description: '회원을 찾을 수 없음 (MEMBER404_1)',
+  })
+  @ApiResponse({
+    status: 409,
+    description: '이미 사용 중인 닉네임 (MEMBER409_1)',
+  })
 
   @Patch('me')
   @UseGuards(AuthGuard)

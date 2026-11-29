@@ -10,7 +10,9 @@ import { Member } from './member.entity';
 
 @Entity('rating')
 export class Rating extends BaseTimeEntity {
-  @PrimaryGeneratedColumn({ name: 'rating_id', type: 'bigint' })
+  @PrimaryGeneratedColumn({
+  name: 'rating_id',
+  })
   ratingId: number;
 
   @ManyToOne(() => Member, { nullable: false })
