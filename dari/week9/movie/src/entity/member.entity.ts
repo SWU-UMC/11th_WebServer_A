@@ -3,7 +3,7 @@ import { BaseTimeEntity } from './base-time.entity';
 
 @Entity('member')
 export class Member extends BaseTimeEntity {
-  @PrimaryGeneratedColumn({ name: 'member_id', type: 'bigint' })
+  @PrimaryGeneratedColumn({ name: 'member_id' })
   memberId: number;
 
   @Column({ unique: true, length: 254 })
