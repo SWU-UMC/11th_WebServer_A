@@ -15,7 +15,15 @@ import { CreateFavoriteDto } from '../dto/create-favorite.dto';
 import { AuthGuard } from '../guard/auth.guard';
 import type { AuthenticatedRequest } from '../guard/auth.guard';
 import { FavoriteService } from '../service/favorite.service';
+import {
+  ApiBearerAuth,
+  ApiOperation,
+  ApiResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 
+@ApiTags('즐겨찾기')
+@ApiBearerAuth('bearerAuth')
 @Controller('favorites')
 @UseGuards(AuthGuard)
 export class FavoriteController {
@@ -23,6 +31,51 @@ export class FavoriteController {
     private readonly favoriteService: FavoriteService,
   ) {}
 
+  @ApiOperation({
+  summary: '즐겨찾기 등록',
+  description:
+    '토큰의 주인인 회원이 TMDB 영화 ID 하나를 즐겨찾기에 추가합니다.',
+})
+  @ApiResponse({
+    status: 201,
+    description: '즐겨찾기 등록 성공',
+    schema: {
+      example: {
+        isSuccess: true,
+        code: 'COMMON201',
+        message: '즐겨찾기를 등록했습니다.',
+        result: {
+          favoriteId: 1,
+          movieId: 550,
+          createdAt: '2026-09-13T21:00:00.000Z',
+        },
+      },
+    },
+  })
+  @ApiResponse({
+    status: 401,
+    description: '토큰이 없거나 유효하지 않음',
+    schema: {
+      example: {
+        isSuccess: false,
+        code: 'AUTH401_2',
+        message: '로그인이 필요한 요청입니다.',
+        result: null,
+      },
+    },
+  })
+  @ApiResponse({
+    status: 409,
+    description: '이미 즐겨찾기한 영화',
+    schema: {
+      example: {
+        isSuccess: false,
+        code: 'FAVORITE409_1',
+        message: '이미 이 영화를 즐겨찾기하셨습니다.',
+        result: null,
+      },
+    },
+  })
   @Post()
   @HttpCode(HttpStatus.CREATED)
   async create(

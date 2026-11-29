@@ -1,3 +1,4 @@
+import { ApiProperty } from '@nestjs/swagger';
 import {
   IsInt,
   IsNotEmpty,
@@ -5,6 +6,10 @@ import {
 } from 'class-validator';
 
 export class CreateFavoriteDto {
+  @ApiProperty({
+    description: 'TMDB 영화 ID',
+    example: 550,
+  })
   @IsNotEmpty({
     message: '영화 ID는 필수입니다.',
   })
