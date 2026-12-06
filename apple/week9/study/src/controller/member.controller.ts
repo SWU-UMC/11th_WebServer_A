@@ -10,6 +10,7 @@ import {
   Req,
   UseGuards
 } from "@nestjs/common";
+import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CreateMemberDto } from "../dto/create-member.dto.js";
 import { MemberService } from "../service/member.service.js";
 import type { Request } from 'express'; // 데코레이터 시그니처에 쓰는 타입은 import type 이어야 함
@@ -17,6 +18,7 @@ import { AuthGuard } from '../guard/auth.guard.js';
 import { MemberInfoResponseDto } from '../dto/member-info-response.dto.js';
 import { MemberUpdateRequestDto } from "../dto/member-update-request.dto.js";
 
+@ApiTags('회원')
 @Controller("members")
 export class MemberController {
   constructor(private readonly memberService: MemberService) {}
@@ -31,6 +33,10 @@ export class MemberController {
     return this.memberService.checkEmail(email);
   }
 
+  @ApiOperation({
+    summary: '회원가입',
+    description: '이메일, 비밀번호, 닉네임으로 회원을 등록합니다. 토큰이 없어도 호출할 수 있는 공개 API입니다.',
+  })
   @Post()
   @HttpCode(HttpStatus.CREATED)
   async signUp(@Body() dto: CreateMemberDto) {
