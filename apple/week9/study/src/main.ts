@@ -25,7 +25,7 @@ async function bootstrap() {
 
   // 5주차에서 설정한 CORS. 지우면 브라우저에서 우리 API를 부를 때 CORS 에러가 다시 남.
   app.enableCors({
-    origin: '<http://localhost:5173>',
+    origin: 'http://localhost:5173',
     methods: ['GET', 'POST', 'PATCH', 'DELETE'],
   });
 
